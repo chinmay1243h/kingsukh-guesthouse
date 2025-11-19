@@ -4,9 +4,11 @@ import prisma from '@/lib/prisma';
 // Update payment-related fields or status for a booking
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }, // <--- FIXED TYPE
+  // 1. Update type: params is now a Promise
+  { params }: { params: Promise<{ id: string }> },
 ) {
-  const { id } = await params; // <--- FIXED: Await the params
+  // 2. Await the params to get the ID
+  const { id } = await params;
 
   try {
     const body = await request.json().catch(() => ({}));
