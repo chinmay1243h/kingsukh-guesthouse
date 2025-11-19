@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 
-// Update payment-related fields or status for a booking
+// Fix: Define params as a Promise
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  const { id } = params;
+  // Fix: Await the params to get the ID
+  const { id } = await params;
 
   try {
     const body = await request.json().catch(() => ({}));
